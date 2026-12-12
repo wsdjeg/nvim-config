@@ -5,14 +5,14 @@ local sessions = require('chat.sessions')
 local config = require('chat.config')
 
 function M.available_models()
-  return { 'gpt-5.5' }
+  return { 'deepseek-v4.1-flash' }
 end
 
 function M.request(opt)
   local cmd = {
     'curl',
     '-s',
-    'https://api.94576354.xyz/v1/chat/completions',
+    'https://api.yifeidengshi.com/v1/chat/completions',
     '-H',
     'Content-Type: application/json',
     '-H',
@@ -27,7 +27,11 @@ function M.request(opt)
     model = sessions.get_session_model(opt.session),
     messages = opt.messages,
     reasoning_effort = 'high',
+    thinking = {
+      type = 'enabled',
+    },
     stream = true,
+    tool_stream = true,
     stream_options = { include_usage = true },
     tools = require('chat.tools').available_tools(),
   })
