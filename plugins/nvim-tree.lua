@@ -44,6 +44,9 @@ return {
   },
   opts = {
     hijack_cursor = true,
+    filesystem_watchers = {
+      enable = false,
+    },
     sort = {
       sorter = 'case_sensitive',
     },
