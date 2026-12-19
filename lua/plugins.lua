@@ -1,6 +1,6 @@
-vim.opt.runtimepath:append('D:/wsdjeg/logger.nvim')
-
-local bundle_dir = 'D:/'
+local is_windows = vim.fn.has('win32') == 1
+local bundle_dir = is_windows and 'D:/' or vim.fn.stdpath('data') .. '/site/pack/'
+local git_base = is_windows and 'git@github.com:' or 'https://github.com/'
 
 local function bootstrap(repo)
   if vim.fn.isdirectory(bundle_dir .. repo) == 0 then
@@ -9,7 +9,7 @@ local function bootstrap(repo)
       'clone',
       '--depth',
       '1',
-      'git@github.com:' .. repo .. '.git',
+      git_base .. repo .. '.git',
       bundle_dir .. repo,
     })
   end
@@ -20,17 +20,20 @@ bootstrap('wsdjeg/notify.nvim')
 bootstrap('wsdjeg/job.nvim')
 bootstrap('wsdjeg/nvim-plug')
 
+local plug_bundle_dir = is_windows and 'D:/bundle_dir' or vim.fn.stdpath('data') .. '/bundle_dir'
+local dev_path = is_windows and 'D:/wsdjeg' or vim.env.HOME .. '/wsdjeg'
+
 require('plug').setup({
 
-  bundle_dir = 'D:/bundle_dir',
-  raw_plugin_dir = 'D:/bundle_dir/raw_plugin',
+  bundle_dir = plug_bundle_dir,
+  raw_plugin_dir = plug_bundle_dir .. '/raw_plugin',
   -- ui = 'notify',
-  http_proxy = 'http://127.0.0.1:7890',
-  https_proxy = 'http://127.0.0.1:7890',
+  http_proxy = is_windows and 'http://127.0.0.1:7890' or nil,
+  https_proxy = is_windows and 'http://127.0.0.1:7890' or nil,
   enable_priority = false,
   enable_luarocks = true,
   max_processes = 16,
-  dev_path = 'D:/wsdjeg',
+  dev_path = dev_path,
 })
 
 require('plug').add({
@@ -135,7 +138,8 @@ require('plug').add({
         'uga-rosa/cmp-dictionary',
         config = function()
           require('cmp_dictionary').setup({
-            paths = { 'D:/me/dict/words.txt' },
+            paths = is_windows and { 'D:/me/dict/words.txt' }
+              or { vim.env.HOME .. '/.config/nvim/dict/words.txt' },
             exact_length = 2,
           })
         end,
