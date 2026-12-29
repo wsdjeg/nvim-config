@@ -55,7 +55,6 @@ return {
       { silent = true, desc = 'open code runner' },
     },
   },
-  on_map = { '<leader>lr' },
   dev = true,
   desc = 'async code runner for neovim',
 }
