@@ -17,6 +17,7 @@ require('record-screen').setup({
     'mp4',
   },
   target_dir = 'D:/视频录制/',
+  slop = 'C:\\Users\\wsdjeg\\Downloads\\wslop.exe',
 })
 
 -- 参考 https://juejin.cn/post/7361684907809947658
